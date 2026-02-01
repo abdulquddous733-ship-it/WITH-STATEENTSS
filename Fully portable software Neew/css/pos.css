@@ -1,0 +1,587 @@
+/* ===== POS Tab Styles ===== */
+
+.pos-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.products-section,
+.cart-section {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.product-card {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.product-card.out-of-stock {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.product-card.out-of-stock:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.product-icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-name {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: var(--spacing-xs);
+    font-size: 14px;
+}
+
+.product-price {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-xs);
+}
+
+.product-stock {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.out-of-stock-badge {
+    background: var(--danger);
+    color: var(--white);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: var(--spacing-xs);
+}
+
+.sale-cart {
+    min-height: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: var(--spacing-md);
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.cart-item {
+    background: var(--secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.cart-item-modern {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    /* Visible border */
+    padding: 12px 16px;
+    /* Better spacing */
+    border-radius: 10px;
+    margin-bottom: 12px;
+    /* Gap between items */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow */
+}
+
+.cart-item-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.cart-item-modern .cart-item-info {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.cart-item-modern .cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.cart-item-price {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.cart-item-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.qty-btn:hover {
+    background: var(--primary-dark);
+}
+
+.qty-input {
+    width: 80px;
+    text-align: center;
+    padding: 6px;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+.cart-item-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: var(--font-size-lg);
+}
+
+.remove-btn {
+    background: var(--danger);
+    color: var(--white);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.remove-btn:hover {
+    background: #E53935;
+}
+
+.cart-total {
+    background: var(--primary);
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.cart-total h3 {
+    color: var(--white);
+    margin: 0;
+}
+
+.payment-method {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--secondary);
+    border-radius: var(--radius-md);
+}
+
+.payment-method label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.payment-method input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.customer-select {
+    margin-bottom: var(--spacing-md);
+}
+
+.customer-select select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+}
+
+.cart-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.cart-actions button {
+    flex: 1;
+}
+
+.recent-transactions {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.transactions-list table {
+    font-size: 13px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-cash {
+    background: var(--success);
+    color: var(--white);
+}
+
+.badge-credit {
+    background: var(--warning);
+    color: var(--white);
+}
+
+/* Receipt Styles */
+.receipt {
+    font-family: 'Courier New', monospace;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px dashed var(--dark);
+    padding-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.receipt-header h2 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.receipt-info {
+    margin-bottom: var(--spacing-md);
+    font-size: 13px;
+}
+
+.receipt-info>div {
+    margin-bottom: 4px;
+}
+
+.receipt-items table {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+    font-size: 13px;
+}
+
+.receipt-items th {
+    text-align: left;
+    border-bottom: 1px solid var(--dark);
+    padding: 4px 0;
+}
+
+.receipt-items td {
+    padding: 4px 0;
+}
+
+.receipt-total {
+    text-align: right;
+    font-size: var(--font-size-lg);
+    border-top: 2px solid var(--dark);
+    padding-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.receipt-footer {
+    text-align: center;
+    font-size: 13px;
+    border-top: 2px dashed var(--dark);
+    padding-top: var(--spacing-md);
+}
+
+/* Receipt Modal Specific Enhancements */
+.receipt-modal {
+    max-width: 450px;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.receipt-modal .modal-header {
+    background: #f8fafc;
+    padding: 15px 20px;
+}
+
+.receipt-modal .receipt-content {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.receipt-modal .form-actions {
+    background: #f8fafc;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.receipt-modal .form-actions button {
+    margin: 0;
+    padding: 10px 24px;
+}
+
+@media print {
+    @page {
+        size: auto;
+        margin: 0mm;
+    }
+
+    /* Hide the main application and other root-level elements */
+    #mainApp,
+    #loginScreen,
+    .modal:not(#receiptModal),
+    #toast {
+        display: none !important;
+    }
+
+    /* Reset the receipt modal specifically for print */
+    #receiptModal {
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        background: white !important;
+        visibility: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .modal-content.receipt-modal {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 10mm !important;
+        /* Standard receipt padding */
+        width: 80mm !important;
+        /* Standard POS Width */
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .receipt-modern {
+        width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* Show only the receipt and its content */
+    #receiptContent,
+    #receiptContent *,
+    .receipt,
+    .receipt * {
+        visibility: visible !important;
+    }
+
+    /* Hide UI controls inside the modal during print */
+    .modal-header,
+    .form-actions,
+    .close-modal,
+    button {
+        display: none !important;
+    }
+}
+
+/* Base Receipt Styles */
+.receipt-modern {
+    padding: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #000;
+    max-width: 450px;
+    margin: 0 auto;
+    background: #fff;
+    line-height: 1.4;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #000;
+    padding-bottom: 15px;
+}
+
+.receipt-header h2 {
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.receipt-info {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.receipt-table th {
+    border-bottom: 1px solid #000;
+    padding: 8px 0;
+    text-align: left;
+    font-weight: 800;
+}
+
+.receipt-table td {
+    padding: 8px 0;
+}
+
+.receipt-totals {
+    border-top: 2px dashed #000;
+    padding-top: 15px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.grand-total {
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px dashed #000;
+    padding-top: 15px;
+    font-size: 0.8rem;
+}
+
+/* Unit Toggle Buttons (Segmented Control) */
+.unit-toggle-group-modern {
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 12px;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.unit-toggle input[type="radio"] {
+    display: none;
+}
+
+.unit-toggle-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    border: 1px solid transparent;
+}
+
+.unit-toggle input[type="radio"]:checked+.unit-toggle-btn {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-color: #e2e8f0;
+    font-weight: 700;
+}
+
+.unit-toggle-btn:hover {
+    color: #334155;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Modal Form Spacing Fixes */
+.form-group-premium {
+    margin-bottom: 20px;
+}
+
+.form-control-premium {
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control-premium:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+@media (max-width: 992px) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+    }
+}

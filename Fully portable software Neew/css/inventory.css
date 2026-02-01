@@ -1,0 +1,205 @@
+/* ===== Inventory Tab Styles ===== */
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.stock-display {
+    min-height: 200px;
+}
+
+.stock-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.stock-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: var(--spacing-sm);
+    background: var(--secondary);
+    border-radius: var(--radius-md);
+    align-items: center;
+}
+
+.stock-name {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.stock-quantity {
+    text-align: center;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.stock-value {
+    text-align: right;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.stock-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.stock-input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.stock-input-row label {
+    flex: 1;
+    font-weight: 500;
+}
+
+.stock-input-row input {
+    width: 120px;
+    padding: 8px;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+}
+
+.stock-input-row input:disabled {
+    background: var(--light-gray);
+    cursor: not-allowed;
+}
+
+.purchase-form,
+.production-form {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.purchase-form select,
+.production-form select,
+.purchase-form input,
+.production-form input {
+    flex: 1;
+    min-width: 100px;
+    padding: 8px;
+    border: 2px solid var(--light-gray);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+}
+
+.purchase-form button,
+.production-form button {
+    white-space: nowrap;
+}
+
+.purchases-list,
+.production-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.purchases-table table,
+.production-table table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.purchases-table th,
+.production-table th {
+    font-size: 12px;
+}
+
+.purchases-table td,
+.production-table td {
+    padding: 8px;
+}
+
+.total-row {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-align: right;
+    color: var(--primary);
+}
+
+.warning-text {
+    color: var(--warning);
+    font-size: 13px;
+    margin-top: var(--spacing-sm);
+    text-align: center;
+}
+
+.cashier-badge {
+    background: var(--primary-light);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* Expanded Table Styles */
+.expanded-table .sub-head {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 10px 8px;
+    background: #fdfdfd;
+}
+
+.gr-1 {
+    background: rgba(100, 116, 139, 0.02);
+}
+
+.gr-2 {
+    background: rgba(37, 99, 235, 0.02);
+}
+
+.gr-3 {
+    background: rgba(16, 185, 129, 0.03);
+}
+
+.inventory-filters-modern {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.valuation-toggle {
+    display: flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.valuation-toggle .toggle-btn {
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    color: #64748b;
+}
+
+.valuation-toggle .toggle-btn.active {
+    background: white;
+    color: #2563eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.valuation-toggle input {
+    display: none;
+}

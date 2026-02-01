@@ -1,0 +1,258 @@
+/* ===== Global Responsive Adjustments ===== */
+:root {
+    --header-height: 60px;
+    --tab-nav-height: 50px;
+}
+
+/* Base adjustments for smaller screens */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 16px;
+        --spacing-xl: 20px;
+        --font-size-base: 14px;
+    }
+
+    body {
+        font-size: 14px;
+        background-attachment: scroll;
+        /* Better performance on mobile */
+    }
+
+    /* Scrollbar hiding for cleaner look on mobile but keep functionality */
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+}
+
+/* ===== Header Responsive ===== */
+@media (max-width: 900px) {
+    .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        gap: 10px;
+        position: relative;
+        /* Unstick on mobile if content is tall */
+    }
+
+    .header-left {
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-center {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .date-navigation {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #dateDisplay {
+        min-width: auto;
+        font-size: 14px;
+    }
+
+    .header-right {
+        justify-content: space-between;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+    }
+}
+
+/* ===== Navigation Responsive ===== */
+@media (max-width: 768px) {
+    .tab-navigation {
+        padding: 10px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        z-index: 99;
+        /* Below header if sticky, or top if header scrolls */
+        background: var(--white);
+        border-bottom: 1px solid #eee;
+    }
+
+    .tab-btn {
+        padding: 8px 16px;
+        white-space: nowrap;
+        font-size: 13px;
+        flex: 0 0 auto;
+        /* Don't shrink */
+    }
+}
+
+/* ===== Layout & Grids ===== */
+@media (max-width: 1024px) {
+    .inventory-grid {
+        grid-template-columns: 1fr;
+        /* Stack inventory cards */
+    }
+
+    .pos-layout {
+        grid-template-columns: 1fr;
+        /* Stack POS columns */
+    }
+
+    .excel-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+
+    .form-row>* {
+        width: 100%;
+    }
+
+    /* Login Screen */
+    .login-container {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+/* ===== POS Specifics for Mobile ===== */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+
+    .product-card {
+        padding: 10px;
+    }
+
+    .product-icon {
+        font-size: 32px;
+    }
+
+    .product-name {
+        font-size: 12px;
+    }
+
+    .cart-section {
+        position: relative;
+        z-index: 10;
+        order: -1;
+        /* Cart on top for mobile */
+        margin-bottom: 10px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .sale-cart {
+        min-height: auto;
+        max-height: 150px;
+        /* Limit height so products are visible */
+        overflow-y: auto;
+    }
+
+    .cart-total {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+
+    .cart-total h3 {
+        font-size: 1.1em;
+    }
+
+    .product-grid {
+        /* Ensure product grid scrolls if needed, but main scroll is usually full page */
+    }
+}
+
+/* ===== Modals ===== */
+@media (max-width: 768px) {
+
+    .modal-content,
+    .modal-content.large-modal {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-body {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .form-actions {
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 10px;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .close-modal {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* ===== Touch Targets & Inputs ===== */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Styles for touch devices */
+    button,
+    .tab-btn,
+    .nav-btn,
+    .product-card,
+    select,
+    input[type="checkbox"],
+    input[type="radio"] {
+        min-height: 44px;
+        /* Apple Human Interface Guidelines */
+        min-width: 44px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+        /* Prevent zoom on focus on iOS */
+    }
+
+    .qty-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ===== Utility Classes Fixes ===== */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+    .full-width {
+        grid-column: auto;
+    }
+
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-list {
+        overflow-x: auto;
+    }
+}

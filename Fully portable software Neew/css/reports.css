@@ -1,0 +1,152 @@
+/* ===== Reports & Monthly Summary Styles ===== */
+
+.date-range-selector {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.summary-content {
+    min-height: 150px;
+}
+
+/* Excel Style Paper Sheet (Today's Summary) */
+.excel-paper-sheet {
+    background: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    animation: fadeInSlide 0.4s ease-out;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Monthly Summary Grid (Excel Style) */
+.monthly-grid-container {
+    width: 100%;
+    overflow: auto;
+    background: white;
+    border-radius: var(--radius-md);
+    position: relative;
+    max-height: 70vh;
+    /* Controlled height for scroll visibility */
+}
+
+/* Force Table Width for scrolling */
+.excel-style-grid {
+    border-collapse: collapse !important;
+    width: max-content;
+    /* Ensure it stays wide */
+    min-width: 1800px;
+    table-layout: fixed;
+    font-size: 0.85em;
+}
+
+.excel-style-grid th,
+.excel-style-grid td {
+    border: 1px solid #e2e8f0 !important;
+    padding: 10px 5px !important;
+    white-space: nowrap;
+}
+
+/* Sticky Header (Dates) */
+.excel-style-grid thead th {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* Top-most */
+    border-bottom: 2px solid #1a202c !important;
+}
+
+/* Sticky First Column (Labels) */
+.excel-style-grid .sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 40;
+    /* Above regular cells, below top header */
+    background: white;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
+    text-align: left !important;
+    padding-left: 15px !important;
+    font-weight: 600;
+    border-right: 2px solid #e2e8f0 !important;
+}
+
+/* Special Case: Top Left Corner Cell */
+.excel-style-grid thead th.sticky-col {
+    z-index: 60;
+    background: #e2e8f0;
+}
+
+/* Sticky Last Column (Month Total) */
+.excel-style-grid .total-col,
+.excel-style-grid td:last-child,
+.excel-style-grid th:last-child {
+    position: sticky;
+    right: 0;
+    z-index: 40;
+    background: #f8fafc;
+    box-shadow: -3px 0 6px rgba(0, 0, 0, 0.05);
+    font-weight: 900;
+    color: #1a202c;
+    border-left: 2px solid #cbd5e0 !important;
+}
+
+/* Monthly Fixed Section Decoration */
+.excel-style-grid tr:hover td {
+    background-color: #f8fafc !important;
+}
+
+.excel-style-grid tr:hover .sticky-col {
+    background-color: #f1f5f9 !important;
+}
+
+/* Utility: Full Grid Column Spanning */
+.full-width {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+}
+
+/* Responsive Scaling */
+@media (max-width: 1200px) {
+    .excel-style-grid {
+        font-size: 0.75em;
+    }
+}
+
+/* Monthly Reconciliation Footer (Bottom Sheet) */
+#monthlyReconciliationFooter {
+    animation: slideUpFade 0.5s ease-out;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>
+        // GLOBAL ERROR HANDLER
+        window.onerror = function (msg, url, line) {
+            // Ignore generic script errors from external CDNs (CORS)
+            if (msg.indexOf('Script error') > -1) {
+                console.error('External Script Error (likely CORS):', msg);
+                return true;
+            }
+            alert("⚠️ SYSTEM ERROR:\n" + msg + "\nLine: " + line);
+            return false;
+        };
+        // Fallback if storage.js fails
+        window.seedDatabase = function (manual) {
+            alert("CRITICAL: Storage System did not load!\nCheck internet or Firebase connection.");
+        };
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy POS & ERP (Multi-Device)</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link rel="stylesheet" href="css/enhanced-inventory.css">
+    <link rel="stylesheet" href="css/pos.css">
+    <link rel="stylesheet" href="css/credit.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/suppliers-redesign.css">
+    <link rel="stylesheet" href="css/daily-statement.css">
+    <style>
+        /* Modern Module Layout (Used by Invoice Management) */
+        .module-layout-modern {
+            display: flex;
+            gap: 20px;
+            height: calc(100vh - 180px);
+            background: #f8fafc;
+        }
+
+        .module-sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .module-main-content {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .stats-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .modern-table th {
+            background: #f8fafc;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748b;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .modern-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Compact Daily Statement Styles */
+        .premium-report-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .report-toolbar-modern {
+            padding: 10px 15px !important;
+        }
+
+        .summary-quick-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px !important;
+        }
+
+        .report-paper-card {
+            padding: 20px !important;
+            border-radius: 12px !important;
+        }
+
+        .premium-statement-table th,
+        .premium-statement-table td {
+            padding: 8px 12px !important;
+            font-size: 0.9rem;
+        }
+
+        .row-section-header td {
+            padding: 6px 12px !important;
+            font-size: 0.75rem !important;
+        }
+
+        .row-narration {
+            font-size: 0.7rem !important;
+            margin-top: 1px !important;
+        }
+
+        .final-result-card {
+            padding: 12px !important;
+        }
+
+        .expense-breakdown-card {
+            margin-top: 15px !important;
+            padding: 15px !important;
+        }
+
+        .expense-list-modern table td {
+            padding: 6px 10px !important;
+            font-size: 0.8rem;
+        }
+    </style>
+    <link rel="stylesheet" href="css/statement-premium.css">
+    <link rel="stylesheet" href="css/inventory-redesign.css">
+    <link rel="stylesheet" href="css/pos-redesign.css">
+    <link rel="stylesheet" href="css/credit-redesign.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <!-- Firebase Compat Library -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <!-- Chart.js for Advanced Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1 id="loginShopName" class="shop-name-display">🥛 Dairy POS & ERP</h1>
+                <p>Point of Sale & Inventory Management</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Login</button>
+            </form>
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Owner: <code>admin</code> / <code>admin123</code></p>
+                <p>Cashier: <code>cashier</code> / <code>cash123</code></p>
+            </div>
+            <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 10px;">
+                <p style="font-size: 0.8em; color: #888;">System Version: v2.0 (Cloud Connected)</p>
+                <button onclick="window.seedDatabase(true)" class="btn-secondary"
+                    style="font-size: 0.8em; margin-top: 5px;">
+                    ↻ Initialize / Repair System
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 id="mainShopName" class="shop-name-display" title="Double-click to change shop name"
+                    style="cursor: pointer;">🥛 Dairy POS &
+                    ERP</h1>
+            </div>
+            <div class="header-center">
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="currentUserName"></span>
+                    <span id="currentUserRole" class="user-role"></span>
+                </div>
+                <button id="resetSystemBtn" onclick="StorageManager.factoryReset()"
+                    style="margin-right:10px; font-size:0.8em; padding:4px 10px; background:transparent; border:1px solid #e53e3e; color:#e53e3e; border-radius:4px; font-weight:bold; cursor:pointer;">
+                    ⚠️ RESET
+                </button>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Global Dashboard Bar (Active Date & Stats) -->
+        <div class="global-dashboard-bar"
+            style="background: white; border-bottom: 2px solid #edf2f7; padding: 12px 25px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div id="activeDateDisplay"
+                    style="font-weight: 800; color: #1a202c; font-size: 1.1em; border-left: 4px solid #4a90e2; padding-left: 12px;">
+                    January 25, 2026
+                </div>
+                <div class="dash-stat"
+                    style="display: flex; gap: 20px; border-left: 1px solid #e2e8f0; padding-left: 20px;">
+                    <div title="Actual physical cash in drawer for today">
+                        <span
+                            style="font-size: 0.7em; color: #718096; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Today's
+                            Cash:</span>
+                        <span id="dashTodayCash" style="font-weight: 900; color: #2f855a; margin-left: 5px;">Rs.
+                            0</span>
+                    </div>
+                    <div title="Unpaid bills waiting for payment">
+                        <span
+                            style="font-size: 0.7em; color: #718096; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Pending
+                            Bills:</span>
+                        <span id="dashPendingBills" style="font-weight: 900; color: #c53030; margin-left: 5px;">0</span>
+                    </div>
+                    <button id="openRatesBtn" class="btn-sm btn-secondary"
+                        style="margin-left: 10px; height: 32px; font-size: 0.8em;">📈 Global Rates</button>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="prevDay"
+                    style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">◀</button>
+                <button id="todayBtn"
+                    style="background: #4a90e2; color: white; border: none; padding: 7px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.85em;">TODAY</button>
+                <button id="nextDay"
+                    style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">▶</button>
+                <button id="calendarBtn"
+                    style="background: #edf2f7; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px; cursor: pointer;">📅</button>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="inventory">📦 Inventory</button>
+            <button class="tab-btn" data-tab="pos">🛒 POS</button>
+            <button class="tab-btn" data-tab="invoices">🧾 Invoice Management</button>
+            <button class="tab-btn" data-tab="financialStatement">📊 Daily Statement</button>
+            <button class="tab-btn" data-tab="cashBook">📖 Cash Book</button>
+            <button class="tab-btn" data-tab="monthlySummary">📅 Monthly Summary</button>
+            <button class="tab-btn" data-tab="annualReport">📊 Annual Report</button>
+            <button class="tab-btn" data-tab="credit">💳 Credit Ledger</button>
+            <button class="tab-btn" data-tab="suppliers">🤝 Suppliers</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Inventory Tab -->
+            <div id="inventoryTab" class="tab-pane active">
+                <div class="inventory-container">
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="inventory-sidebar">
+                        <div class="sidebar-item active" data-module="dashboard">
+                            <span>📊 Total Stock Worth</span>
+                        </div>
+                        <div class="sidebar-item" data-module="opening-inventory">
+                            <span>📦 Opening Inventory</span>
+                        </div>
+                        <div class="sidebar-item" data-module="purchases">
+                            <span>🚚 Purchases</span>
+                        </div>
+                        <div class="sidebar-item" data-module="closing-stock">
+                            <span>📋 Closing Stock</span>
+                        </div>
+                        <div class="sidebar-item" data-module="rate-sheet">
+                            <span>📈 Rate Sheet</span>
+                        </div>
+                        <div class="sidebar-item" data-module="analytics">
+                            <span>📉 Analytics</span>
+                        </div>
+                    </aside>
+
+                    <!-- RIGHT MAIN PANEL -->
+                    <section class="inventory-main-panel" id="inventoryMainPanel">
+                        <div class="module-header">
+                            <h2 class="module-title" id="inventoryModuleTitle">Stock Dashboard</h2>
+                            <div class="tab-actions">
+                                <span id="openingStockDate" class="date-display"
+                                    style="padding: 5px 12px; background: #f1f5f9; border-radius: 6px; font-weight: 600; font-size: 0.9em; color: #475569;"></span>
+                            </div>
+                        </div>
+                        <div id="inventoryModuleContent" class="module-content">
+                            <!-- Content loaded dynamically based on sidebar selection -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Category Management Modal (Moved from Tab) -->
+            <div id="categoryModal" class="modal">
+                <div class="modal-content large-modal">
+                    <span class="close-modal" id="closeCategoryModal"
+                        style="background: #ef4444; color: white; border: none; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border: 2px solid white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: absolute; right: 15px; top: 15px; z-index: 1000; font-weight: 900; line-height: 1;">&times;</span>
+
+                    <div class="tab-header" style="padding-right: 60px;">
+                        <h2>Category Management</h2>
+                        <div class="tab-actions">
+                            <button id="addNewCategoryBtn" class="btn-primary">+ New Category</button>
+                        </div>
+                    </div>
+
+                    <div class="category-layout">
+                        <!-- Category List -->
+                        <div class="category-list-section">
+                            <h3>Your Categories</h3>
+                            <div id="categoriesList" class="categories-grid">
+                                <!-- Categories will be rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Category Detail View (Hidden by default) -->
+                        <div id="categoryDetailView" class="category-detail-view"
+                            style="display: none; position: relative;">
+                            <span class="close-modal" id="closeCategoryDetailCross">&times;</span>
+                            <div class="detail-header" style="padding-right: 60px;">
+                                <h3 id="selectedCategoryTitle">Category Name</h3>
+                                <div>
+                                    <button id="deleteCategoryBtn" class="btn-danger" style="margin-right: 10px;">Delete
+                                        Category</button>
+                                    <button id="closeCategoryDetailBtn" class="btn-secondary">Close</button>
+                                </div>
+                            </div>
+
+                            <!-- Excel-like Entry Table -->
+                            <div class="excel-entry-section">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Name</th>
+                                            <th>Quantity</th>
+                                            <th>Total Bill</th>
+                                            <th>Cost/Unit</th>
+                                            <th>Paid Amt</th>
+                                            <th>Sell Price</th>
+                                            <th>Packed?</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="input-row">
+                                            <td><input type="text" id="catItemName" placeholder="Item Name"></td>
+                                            <td><input type="number" id="catItemQty" placeholder="0"></td>
+                                            <td><input type="number" id="catItemBill" placeholder="0.00"></td>
+                                            <td><input type="text" id="catItemCost" readonly class="calculated-field"
+                                                    value="0.00"></td>
+                                            <td><input type="number" id="catItemPaid" placeholder="0.00"></td>
+                                            <td><input type="number" id="catItemPrice" placeholder="0.00"></td>
+                                            <td style="text-align:center;"><input type="checkbox" id="catItemPacked">
+                                            </td>
+                                            <td><input type="text" id="catItemMargin" readonly class="calculated-field"
+                                                    value="0%"></td>
+                                            <td><button id="catAddItemBtn" class="btn-success">Add</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Recently Added Items -->
+                            <div class="recent-added-section">
+                                <h4>Recently Added Items</h4>
+                                <div class="card-header">Total Position</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cash Book Tab -->
+            <div id="cashBookTab" class="tab-pane">
+                <div class="module-layout-modern">
+                    <aside class="module-sidebar">
+                        <div style="margin-bottom: 25px;">
+                            <label
+                                style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase;">💰
+                                Accounts</label>
+                            <div class="sidebar-item active" data-account="physical">
+                                <span>💵 Physical Cash</span>
+                            </div>
+                            <div class="sidebar-item" data-account="bank">
+                                <span>🏦 Bank Account</span>
+                            </div>
+                        </div>
+
+                        <div class="denomination-calculator"
+                            style="margin-top: auto; background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <label
+                                style="font-size: 0.65rem; font-weight: 800; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 10px;">🔢
+                                Denomination Calc</label>
+                            <div id="denomInputs" style="display: flex; flex-direction: column; gap: 5px;">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div
+                                style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #475569;">Total Calc:</span>
+                                <span id="calcGrandTotal" style="font-weight: 800; color: #1e293b;">Rs. 0</span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <section class="module-main-content">
+                        <div class="module-header"
+                            style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h3 id="cashBookAccountTitle"
+                                    style="margin: 0; font-weight: 800; color: var(--premium-slate);">📖 Physical Cash
+                                    Book</h3>
+                                <p style="margin: 5px 0 0 0; color: #64748b; font-size: 0.85rem;">Daily cash recordings
+                                    and bank movements.</p>
+                            </div>
+                            <button class="btn-primary" onclick="CashBookManager.showAddEntryModal()">+ Add
+                                Entry</button>
+                        </div>
+
+                        <div class="stats-grid-modern">
+                            <div class="stat-card">
+                                <span class="label">Opening (B/F)</span>
+                                <span id="cbOpeningBalance" class="value">Rs. 0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="label">Today's Inflow</span>
+                                <span id="cbTodayInflow" class="value" style="color: #10b981;">Rs. 0</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="label">Today's Outflow</span>
+                                <span id="cbTodayOutflow" class="value" style="color: #ef4444;">Rs. 0</span>
+                            </div>
+                            <div class="stat-card" style="background: #f0f9ff; border-color: #bae6fd;">
+                                <span class="label" style="color: #0369a1;">Closing Balance</span>
+                                <span id="cbClosingBalance" class="value" style="color: #0369a1;">Rs. 0</span>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding: 0; overflow: hidden;">
+                            <table class="report-table" style="width: 100%; margin: 0;">
+                                <thead>
+                                    <tr style="background: #f8fafc;">
+                                        <th style="padding:15px;">Time</th>
+                                        <th style="padding:15px;">Description</th>
+                                        <th style="padding:15px;">Category</th>
+                                        <th style="padding:15px; text-align: right;">Inflow</th>
+                                        <th style="padding:15px; text-align: right;">Outflow</th>
+                                        <th style="padding:15px; text-align: right;">Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cashBookEntriesBody">
+                                    <!-- Entries -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- POS Tab -->
+            <div id="posTab" class="tab-pane">
+                <div class="pos-container">
+                    <!-- POS SIDEBAR (Cart & Checkout) -->
+                    <aside class="pos-sidebar">
+                        <div class="pos-sidebar-header" style="display:flex; flex-direction:column; gap:10px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                                <h3 style="margin:0; color:#1e293b;">🛒 Current Sale</h3>
+                                <button class="btn-sm"
+                                    style="background:#f5f3ff; color:#7c3aed; border:1px solid #ddd6fe; font-weight:700; border-radius:6px; padding:4px 8px;"
+                                    onclick="POSManager.openPosOnlyModal()">✨ Quick POS Item</button>
+                            </div>
+                            <div class="cashier-label">Cashier: <span id="posCashierName"></span></div>
+                        </div>
+
+                        <div id="saleCart" class="sale-cart-modern">
+                            <!-- Cart items rendered here -->
+                            <p class="placeholder-text">Cart is empty</p>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <div class="cart-total-bar">
+                                <span>Total Amount:</span>
+                                <span class="total-value">Rs. <span id="cartTotal">0</span></span>
+                            </div>
+
+                            <div class="payment-tabs"
+                                style="margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                                <label class="pay-tab" style="margin:0;">
+                                    <input type="radio" name="paymentType" value="cash" checked>
+                                    <span class="pay-mode-btn"
+                                        style="padding: 10px 5px; font-weight: 700; width:100%; text-align:center;">💵
+                                        Cash</span>
+                                </label>
+                                <label class="pay-tab" style="margin:0;">
+                                    <input type="radio" name="paymentType" value="bank">
+                                    <span class="pay-mode-btn"
+                                        style="padding: 10px 5px; font-weight: 700; width:100%; text-align:center;">🏦
+                                        Bank</span>
+                                </label>
+                                <label class="pay-tab" style="margin:0;">
+                                    <input type="radio" name="paymentType" value="credit">
+                                    <span class="pay-mode-btn"
+                                        style="padding: 10px 5px; font-weight: 700; width:100%; text-align:center;">💳
+                                        Credit</span>
+                                </label>
+                            </div>
+
+                            <!-- Customer Selection (Hidden for Cash, Shown for Credit or Partial) -->
+                            <div id="customerSelectSection" class="customer-entry-area" style="display: none;">
+                                <div class="form-group-modern">
+                                    <label>SELECT OR ADD CUSTOMER</label>
+                                    <div class="flex-center gap-8">
+                                        <select id="customerSelect" class="form-control" style="flex:1;">
+                                            <option value="">Select Customer...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="customerReceivableInfo" class="receivable-badge" style="display:none;">
+                                    Already Receivable: <strong id="currentCustomerDebt">Rs. 0</strong>
+                                </div>
+                            </div>
+
+                            <div id="cashHandlingSection" class="cash-input-area">
+                                <div class="form-group-modern">
+                                    <label>CASH RECEIVED (RS)</label>
+                                    <input type="number" id="posCashReceived" class="pos-input-large" placeholder="0">
+                                </div>
+                                <div class="change-info">
+                                    <span>Change Due:</span>
+                                    <strong id="posChangeDue">Rs. 0</strong>
+                                </div>
+                                <div id="posCashStatusMsg"
+                                    style="font-size:0.85rem; font-weight:700; margin-top:5px; text-align:right; min-height:1.2em;">
+                                </div>
+                            </div>
+
+                            <div class="checkout-footer-btns">
+                                <button id="clearCartBtn" class="btn-secondary" style="flex:1;">Clear</button>
+                                <button id="completeSaleBtn" class="btn-primary"
+                                    style="flex:2; font-size:1.1em;">Complete Sale</button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- POS MAIN PANEL (Products & Categories) -->
+                    <main class="pos-main-panel">
+                        <div class="pos-header-bar">
+                            <div class="search-box">
+                                <input type="text" id="posProductSearch" placeholder="Search product or scan barcode..."
+                                    oninput="POSManager.filterProducts()">
+                            </div>
+                            <div class="category-pills" id="posCategoryFilters">
+                                <!-- Dynamic category chips -->
+                            </div>
+                        </div>
+
+                        <div id="productGrid" class="product-grid-modern">
+                            <!-- Products rendered here -->
+                        </div>
+
+                        <!-- Bottom Transactions Table -->
+                        <div class="pos-footer-history">
+                            <div class="section-header">
+                                <h3>Recent Transactions (Today)</h3>
+                                <button class="btn-sm btn-outline" onclick="POSManager.loadTransactions()">↻
+                                    Refresh</button>
+                            </div>
+                            <div id="todayTransactions" class="transactions-container">
+                                <!-- Transactions rendered here -->
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+
+            <!-- Credit Ledger Tab -->
+            <div id="creditTab" class="tab-pane">
+                <div class="credit-container">
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="credit-sidebar">
+                        <div class="sidebar-item active" data-module="credit-overview">
+                            <span>📈 Credit Sales Overview</span>
+                        </div>
+                        <div class="sidebar-item" data-module="daily-credit">
+                            <span>📅 Daily Credit Sales</span>
+                        </div>
+                        <div class="sidebar-item" data-module="customer-accounts">
+                            <span>👥 Customers Credit Details</span>
+                        </div>
+                        <div class="sidebar-item" data-module="monthly-bills">
+                            <span>📑 Monthly Bills Management</span>
+                        </div>
+                        <div class="sidebar-item" data-module="customer-management">
+                            <span>⚙️ Customer Management</span>
+                        </div>
+                    </aside>
+
+                    <!-- RIGHT MAIN PANEL -->
+                    <section class="credit-main-panel" id="creditMainPanel"
+                        style="flex:1; overflow-y:auto; position:relative;">
+                        <div id="creditModuleContent">
+                            <p class="placeholder-text">Select a module from the sidebar to begin.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <!-- Suppliers Tab -->
+            <div id="suppliersTab" class="tab-pane">
+                <div class="suppliers-container">
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="suppliers-sidebar">
+                        <div class="sidebar-item active" data-module="daily-bills">
+                            <span>📅 Daily Bills</span>
+                        </div>
+                        <div class="sidebar-item" data-module="monthly-ledger">
+                            <span>📊 Monthly Ledgers</span>
+                        </div>
+                        <div class="sidebar-item" data-module="total-payables">
+                            <span>💰 Total Payables</span>
+                        </div>
+                        <div class="sidebar-item" data-module="supplier-management">
+                            <span>👤 Supplier Management</span>
+                        </div>
+                    </aside>
+
+                    <!-- RIGHT MAIN PANEL -->
+                    <section class="suppliers-main-panel" id="suppliersMainPanel">
+                        <!-- Content dynamically loaded via JS based on Sidebar -->
+                        <div id="moduleContent">
+                            <p class="placeholder-text">Select a module from the sidebar to begin.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Monthly Summary Tab -->
+            <div id="monthlySummaryTab" class="tab-pane">
+                <div class="credit-container" style="height: calc(100vh - 160px);">
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="credit-sidebar" style="padding: 20px;">
+                        <div style="margin-bottom: 25px;">
+                            <label
+                                style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase;">📅
+                                Select Period</label>
+                            <div style="display: flex; gap: 8px; margin-top: 8px;">
+                                <select id="monthlySummaryMonth" class="form-control" style="flex: 1;"></select>
+                                <select id="monthlySummaryYear" class="form-control" style="width: 85px;"></select>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label
+                                style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase;">📊
+                                View Basis</label>
+                            <div id="monthlyBasisControls"
+                                style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                                <div class="sidebar-item active" data-basis="total">
+                                    <span>📈 Total Position</span>
+                                </div>
+                                <div class="sidebar-item" data-basis="cash">
+                                    <span>💵 Cash Flow</span>
+                                </div>
+                                <div class="sidebar-item" data-basis="monthlyExpenses">
+                                    <span>💸 Fixed Costs</span>
+                                </div>
+                                <div class="sidebar-item" data-basis="summary">
+                                    <span>📝 High-Level Summary</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <label
+                                style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase;">⚙️
+                                Display</label>
+                            <select id="monthlyViewMode" class="form-control" style="margin-top: 8px;">
+                                <option value="compact">Compact View</option>
+                                <option value="horizontal">Horizontal (Detailed)</option>
+                            </select>
+                        </div>
+
+                        <button id="downloadMonthlyPDF" class="btn-success" style="width: 100%; margin-top: auto;">📥
+                            Download PDF</button>
+                    </aside>
+
+                    <!-- RIGHT MAIN PANEL -->
+                    <section class="credit-main-panel" style="flex: 1; padding: 25px; overflow-y: auto;">
+                        <!-- TOP DASHBOARD CARDS -->
+                        <div id="monthlyDashboardCards"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- THE MAIN TABLE -->
+                        <div class="card"
+                            style="padding: 0; overflow: hidden; border: 1px solid #e2e8f0; background: #fff;">
+                            <div id="monthlySummaryGridContainer" style="overflow: auto; max-height: 60vh;">
+                                <table class="report-table" id="monthlySummaryTable"
+                                    style="margin: 0; min-width: 1200px; width: 100%;">
+                                    <thead style="position: sticky; top: 0; z-index: 20;">
+                                        <tr id="monthlySummaryHeader" style="background: #f8fafc;"></tr>
+                                    </thead>
+                                    <tbody id="monthlySummaryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Annual Report Tab -->
+            <div id="annualReportTab" class="tab-pane">
+                <div class="module-header"
+                    style="background:#fff; padding:24px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h3 style="margin:0; font-weight:800; color:var(--premium-slate);">📊 Annual Business
+                            Performance</h3>
+                        <p style="margin:5px 0 0 0; color:#64748b; font-size:0.85rem;">Month-wise financial movement for
+                            the year.</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <label style="font-size:0.8rem; font-weight:700; color:#64748b;">YEAR:</label>
+                        <select id="annualReportYear" class="form-control"
+                            style="width:auto; font-weight:700; color:var(--premium-blue);">
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026" selected>2026</option>
+                        </select>
+                        <button class="btn-outline" onclick="AnnualReportManager.renderAnnualReport()"
+                            style="padding: 8px 15px;">↻ Refresh</button>
+                    </div>
+                </div>
+                <div id="annualReportContent" style="padding:30px; background:#f8fafc; min-height:80vh;">
+                    <div id="annualDashboardCards" class="stats-grid-modern" style="margin-bottom:30px;">
+                        <!-- Cards -->
+                    </div>
+                    <div class="card"
+                        style="padding:0; overflow-x:auto; border-radius:15px; box-shadow: var(--shadow-sm);">
+                        <table class="report-table" style="width:100%; border-collapse:collapse; margin:0;">
+                            <thead id="annualReportHeader"></thead>
+                            <tbody id="annualReportBody"></tbody>
+                            <tfoot id="annualReportFooter" style="background:#f1f5f9; font-weight:800;"></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Statement Tab -->
+            <!-- Daily Statement Tab -->
+            <div id="financialStatementTab" class="tab-pane">
+                <div class="premium-report-layout">
+                    <!-- Top Toolbar/Filters -->
+                    <div class="report-toolbar-modern">
+                        <div class="toolbar-left">
+                            <h2 class="module-title">📊 Financial Statement</h2>
+                            <div class="date-range-selector">
+                                <div class="input-group-modern">
+                                    <label>FROM</label>
+                                    <input type="date" id="statementStartDate" class="form-control">
+                                </div>
+                                <div class="input-group-modern">
+                                    <label>TO</label>
+                                    <input type="date" id="statementEndDate" class="form-control">
+                                </div>
+                                <button id="btnApplyRange" class="btn-premium"
+                                    style="flex: none; min-width: 120px; align-self: flex-end; margin-bottom: 2px;">Apply
+                                    Range</button>
+                                <button class="btn-range-sync"
+                                    onclick="DailyStatementManager.navigateRange(0)">Today</button>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-center">
+                            <div class="basis-segmented-control">
+                                <button class="basis-btn active" data-basis="total"
+                                    onclick="DailyStatementManager.setBasis('total')">Accrual Status</button>
+                                <button class="basis-btn" data-basis="cash"
+                                    onclick="DailyStatementManager.setBasis('cash')">Cash Flow</button>
+                                <button class="basis-btn" data-basis="both"
+                                    onclick="DailyStatementManager.setBasis('both')">Consolidated</button>
+                            </div>
+                        </div>
+
+                        <div class="toolbar-right">
+                            <div class="action-buttons">
+                                <button class="btn-premium-outline" onclick="DailyStatementManager.exportPDF()">
+                                    <span class="icon">📥</span> Export PDF
+                                </button>
+                                <button class="btn-premium" onclick="DailyStatementManager.toggleExpenseDrawer(true)">
+                                    <span class="icon">💸</span> Add Expense
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Report Content Area -->
+                    <div id="dailyStatementScrollArea" class="report-viewport">
+                        <div class="centered-report-container">
+
+                            <!-- Premium Flashy KPI Cards -->
+                            <div id="statementKpiGrid" class="statement-kpi-row">
+                                <!-- Flashy cards injected via JS: Gross Sales, Total Bills, Total Expenses, Profit/Loss, Net Cash, Pending Bills -->
+                            </div>
+
+                            <!-- The "Paper" Report Card -->
+                            <div class="report-paper-card">
+                                <div class="report-branding">
+                                    <h1 class="shop-name">FAISAL MILK SHOP</h1>
+                                    <p class="report-subtitle">Daily Statement & Financial Summary</p>
+                                    <div id="statementPeriodDisplay" class="period-display"></div>
+                                </div>
+
+                                <div class="statement-table-wrapper">
+                                    <table class="premium-statement-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 44%;">DESCRIPTION</th>
+                                                <th id="thTotalPosition" class="text-right" style="width: 28%;">TOTAL
+                                                    POSITION (ACCRUAL)</th>
+                                                <th id="thCashFlow" class="text-right" style="width: 28%;">CASH FLOW
+                                                    (PHYSICAL)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="mainStatementBody">
+                                            <!-- Rows injected via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div id="statementFinalBox" class="statement-final-box">
+                                    <!-- Net results injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Expense Breakdown List -->
+                            <div class="expense-breakdown-card">
+                                <div class="card-header-flex">
+                                    <h3>🧾 Business Expense Detail</h3>
+                                    <span id="expListTotal" class="total-badge">Total: Rs. 0</span>
+                                </div>
+                                <div id="dailyExpensesListTable" class="expense-list-modern">
+                                    <!-- List injected via JS -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Expense Modal (Shared Across Tab) -->
+            <div id="expenseEntryModal" class="modal">
+                <div class="modal-content" style="max-width: 480px; border-radius: 24px; padding: 0; overflow: hidden;">
+                    <div class="modal-header-premium">
+                        <h3>💸 Record Daily Expense</h3>
+                        <button class="modal-close-icon"
+                            onclick="DailyStatementManager.toggleExpenseDrawer(false)">&times;</button>
+                    </div>
+                    <form id="modernExpenseForm" style="padding: 25px;">
+                        <input type="hidden" id="expIdField">
+
+                        <div class="form-group-modern">
+                            <label>CATEGORY</label>
+                            <div class="select-with-add">
+                                <select id="expCategoryField" class="form-control-premium" required
+                                    onchange="DailyStatementManager.handleCategoryShift()">
+                                    <option value="Staff Breakfast">Staff Breakfast</option>
+                                    <option value="Staff Lunch">Staff Lunch</option>
+                                    <option value="Staff Dinner">Staff Dinner</option>
+                                    <option value="Donation">Donation</option>
+                                    <option value="Bike Repair">Bike Repair</option>
+                                    <option value="Machinery Maintenance">Machinery Maintenance</option>
+                                    <option value="Shop Maintenance">Shop Maintenance</option>
+                                    <option value="Renovation">Renovation</option>
+                                    <option value="Others">Others (Mention below)</option>
+                                </select>
+                                <button type="button" class="btn-add-cat"
+                                    onclick="DailyStatementManager.promptAddExtraCategory()">+</button>
+                            </div>
+                        </div>
+
+                        <div id="otherDescGroup" class="form-group-modern" style="display:none;">
+                            <label>DESCRIPTION (FOR OTHERS)</label>
+                            <input type="text" id="expDescriptionField" class="form-control-premium"
+                                placeholder="e.g. Electricity fix, Bulb purchase">
+                        </div>
+
+                        <div class="form-group-modern">
+                            <label>AMOUNT (RS.)</label>
+                            <input type="number" id="expAmountField" class="form-control-premium pos-input-large"
+                                required placeholder="0.00" step="0.01">
+                        </div>
+
+                        <div class="form-group-modern">
+                            <label>NOTES (OPTIONAL)</label>
+                            <textarea id="expNotesField" class="form-control-premium" rows="2"
+                                placeholder="Additional details..."></textarea>
+                        </div>
+
+                        <div class="form-actions-premium" style="margin-top: 10px;">
+                            <button type="submit" class="btn-save-expense">🚀 Save Business Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Calendar Modal -->
+            <div id="calendarModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Select Date</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div id="calendarView" class="calendar-view"></div>
+                </div>
+            </div>
+
+            <!-- Add Customer Modal -->
+            <div id="addCustomerModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Add New Customer</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <form id="addCustomerForm" class="form">
+                        <div class="form-group">
+                            <label for="customerName">Name *</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone *</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">Email</label>
+                            <input type="email" id="customerEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Address</label>
+                            <textarea id="customerAddress" rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerDeliveryFee">Monthly Delivery Fee (Rs.)</label>
+                            <input type="number" id="customerDeliveryFee" value="0" step="1" min="0" placeholder="0">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary modal-close">Cancel</button>
+                            <button type="submit" class="btn-primary">Add Customer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- Settings Tab Placeholder -->
+            <div id="settingsTab" class="tab-pane">
+                <div class="tab-header" style="margin-bottom: 20px;">
+                    <h2 style="font-size: 1.5rem; font-weight: 700; color: #1a202c;">⚙️ System Settings</h2>
+                </div>
+                <div class="card"
+                    style="padding: 25px; background: white; border-radius: 12px; border: 1px solid #e2e8f0; max-width: 600px;">
+                    <h3 style="margin-bottom: 20px; color: #2d3748; display: flex; align-items: center; gap: 10px;">
+                        🏢 Business Profile
+                    </h3>
+                    <div class="form-group-modern" style="margin-bottom: 20px;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 700; color: #64748b; margin-bottom: 8px;">SHOP
+                            / BUSINESS NAME</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="settingShopName" class="form-control"
+                                style="flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;"
+                                placeholder="Enter Shop Name">
+                            <button class="btn-primary" onclick="SettingsManager.saveShopName()"
+                                style="padding: 0 20px;">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Inventory: Specialized Purchase Forms (Hidden by default) -->
+            <div id="enhancedInventoryForms" style="display: none;">
+                <!-- Milk Purchase Form -->
+            </div>
+
+            <!-- Invoice Management Tab -->
+            <div id="invoicesTab" class="tab-pane">
+                <div class="card" style="padding: 25px; margin-bottom: 20px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 20px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 300px; position: relative;">
+                            <input type="text" id="invoiceSearch" class="form-control"
+                                placeholder="🔍 Search Customer or Receipt ID..."
+                                style="padding: 12px 15px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 1rem;">
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <select id="invoiceFilterMonth" class="form-control"
+                                style="width: 140px; border: 2px solid #e2e8f0;"></select>
+                            <select id="invoiceFilterYear" class="form-control"
+                                style="width: 100px; border: 2px solid #e2e8f0;"></select>
+                            <button class="btn-success" onclick="InvoiceManager.exportToPDF()"
+                                style="white-space: nowrap;">📥
+                                Export PDF</button>
+                        </div>
+                    </div>
+
+                    <div id="invoiceStatsBar" class="stats-grid-modern" style="margin-bottom: 20px;">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div class="table-container"
+                        style="border: 1px solid #edf2f7; border-radius: 12px; overflow: hidden;">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>ID / Time</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoiceListBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </main>
+    </div> <!-- Closing main containers -->
+
+    <!-- Supplier Entry Modal -->
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSupplierModal">&times;</span>
+            <h3>Add New Supplier</h3>
+            <form id="supplierForm">
+                <div class="form-group">
+                    <label>Supplier Name / Company</label>
+                    <input type="text" id="supplierName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category (Milk, Eggs, Retail, etc.)</label>
+                    <input type="text" id="supplierCategory" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone / Contact</label>
+                    <input type="text" id="supplierPhone">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Save Supplier</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settle Bill Modal -->
+    <div id="settleBillModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSettleModal">&times;</span>
+            <h3>💸 Settle Purchase Bill</h3>
+            <div id="settleBillDetails"
+                style="margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px;"></div>
+            <form id="settleBillForm">
+                <input type="hidden" id="settlePurchaseId">
+                <input type="hidden" id="settlePurchaseDate">
+                <div class="form-group">
+                    <label>Payment Amount (Rs.):</label>
+                    <input type="number" id="settleAmount" required step="0.01">
+                    <small id="settleMaxHint"></small>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method:</label>
+                    <select id="settleMethod">
+                        <option value="cash">Cash from Drawer</option>
+                        <option value="bank">Bank / Online</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Record Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modals & Additional Modules -->
+    <!-- POS Product Entry Modal -->
+    <div id="posProductModal" class="modal">
+        <div class="modal-content product-modal-premium"
+            style="max-width: 500px; border-radius: 20px; overflow: hidden;">
+            <div class="modal-header-modern"
+                style="background: #2563eb; color: white; padding: 20px; position: relative;">
+                <h3 id="posModalTitle" style="margin:0; font-size:1.4rem;">Product Name</h3>
+                <span class="close-modal" id="closePosModal"
+                    style="background: #ef4444; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); position: absolute; right: 15px; top: 15px; z-index: 1000; font-weight: 900; line-height: 1;">&times;</span>
+            </div>
+
+            <div class="modal-body-premium" style="padding: 25px;">
+                <!-- Product Icon & Stock Info -->
+                <div
+                    style="display:flex; align-items:center; gap:25px; margin-bottom:25px; padding:20px; background:#f8fafc; border-radius:15px; border: 1px solid #e2e8f0;">
+                    <div id="posProductImagePreview"
+                        style="width:100px; height:100px; display:flex; align-items:center; justify-content:center; background:white; border-radius:15px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1); border:1px solid #e2e8f0; overflow:hidden;">
+                        <!-- Image or Icon -->
+                    </div>
+                    <div style="flex: 1;">
+                        <div id="posStockDisplay"
+                            style="font-size:1rem; color:#1e293b; font-weight:700; margin-bottom: 8px;">Stock: 0.0 Units
+                        </div>
+                        <button class="btn-sm btn-outline"
+                            style="font-size:0.8rem; padding:6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; cursor: pointer; transition: all 0.2s;"
+                            onclick="document.getElementById('posProductImageInput').click()">📸 Edit Photo</button>
+                        <input type="file" id="posProductImageInput" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+
+                <div class="unit-toggle-group-modern" id="posUnitToggle"
+                    style="display:flex; gap:15px; margin-bottom:20px; align-items: center;">
+                    <!-- Dynamically populated (KG | Mann | Kundayy | Crate) -->
+                </div>
+                <div id="posRatioContainer"
+                    style="display:none; align-items:center; gap:10px; padding:15px; background:#f0f9ff; border-radius:12px; border:1px solid #bfdbfe; margin-top: 15px; margin-bottom: 15px;">
+                    <span style="font-size:0.85rem; font-weight:700; color:#1e40af;">Conversion Ratio:</span>
+                    <input type="number" id="posUnitRatio" class="form-control-premium" step="0.01"
+                        style="width:90px; padding:8px; border:2px solid #3b82f6; border-radius:8px; text-align:center; font-weight:800; font-size: 1rem;">
+                    <span id="posRatioLabel" style="font-size:0.85rem; color:#64748b; font-weight: 600;">kg per
+                        unit</span>
+                </div>
+
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
+                    <!-- Editable Rate -->
+                    <div class="form-group-premium">
+                        <label
+                            style="display:block; font-size:0.75rem; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Sale
+                            Rate (Rs)</label>
+                        <input type="number" id="posRate" class="form-control-premium" step="0.01"
+                            style="width:100%; padding:12px; border:2px solid #e2e8f0; border-radius:10px; font-weight:700; font-size:1.1rem;"
+                            oninput="POSManager.updateModalCalculations('rate')">
+                    </div>
+
+                    <!-- Input Mode Toggle (Qty vs Amount) -->
+                    <div class="form-group-premium">
+                        <label
+                            style="display:block; font-size:0.75rem; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Input
+                            Mode</label>
+                        <div style="display:flex; background:#f1f5f9; padding:4px; border-radius:8px; gap:4px;">
+                            <button id="modeQty" class="mode-btn active"
+                                style="flex:1; padding:6px; border:none; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;"
+                                onclick="POSManager.switchInputMode('qty')">Qty</button>
+                            <button id="modeAmount" class="mode-btn"
+                                style="flex:1; padding:6px; border:none; border-radius:6px; font-size:0.8rem; font-weight:700; cursor:pointer;"
+                                onclick="POSManager.switchInputMode('amount')">Rs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantities and Totals -->
+                <div id="groupQty" class="form-group-premium" style="margin-bottom:25px;">
+                    <label id="lblPosQty"
+                        style="display:block; font-size:0.75rem; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Enter
+                        Quantity</label>
+                    <input type="number" id="posModalQty" class="form-control-premium" step="0.01" placeholder="0.00"
+                        style="width:100%; padding:15px; border:2px solid #2563eb; border-radius:12px; font-weight:800; font-size:1.5rem; text-align:center;"
+                        oninput="POSManager.updateModalCalculations('qty')">
+                </div>
+
+                <div id="groupAmount" class="form-group-premium" style="margin-bottom:25px; display:none;">
+                    <label
+                        style="display:block; font-size:0.75rem; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Enter
+                        Amount (Rs)</label>
+                    <input type="number" id="posModalAmount" class="form-control-premium" step="1" placeholder="0"
+                        style="width:100%; padding:15px; border:2px solid #2563eb; border-radius:12px; font-weight:800; font-size:1.5rem; text-align:center;"
+                        oninput="POSManager.updateModalCalculations('amount')">
+                </div>
+
+                <!-- Final Calculation Summary -->
+                <div id="posModalSummaryBar"
+                    style="background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding:20px; border-radius:15px; display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; color:white; box-shadow:0 10px 15px -3px rgba(0,0,0,0.2);">
+                    <span
+                        style="font-weight:700; opacity:0.8; text-transform:uppercase; letter-spacing:1px; font-size:0.9rem;">Final
+                        Total</span>
+                    <span style="font-weight:900; color:#60a5fa; font-size:1.8rem;">Rs. <span
+                            id="posModalTotal">0</span></span>
+                </div>
+
+                <div style="display:flex; gap:12px; align-items: center;">
+                    <button id="posItemDeleteBtn" class="btn-danger"
+                        style="display:none; padding:12px; font-weight:700; background:#ef4444; color:white; border:none; border-radius:10px; cursor:pointer;"
+                        onclick="POSManager.deleteProductFromPOS()">🗑️ Delete Item</button>
+                    <button class="btn-secondary" style="flex:1; padding:12px;"
+                        onclick="POSManager.closeProductModal()">Cancel</button>
+                    <button id="posAddToOrderBtn" class="btn-primary"
+                        style="flex:2; padding:12px; font-size:1.1rem; font-weight:700;"
+                        onclick="POSManager.addProductFromModal()">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Trigger Modal -->
+    <div id="priceTriggerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>💰 Update Selling Price?</h2>
+            </div>
+
+            <div class="modal-body">
+                <p>New Purchase/Production Cost detected.</p>
+                <div class="info-box warning">
+                    New Cost per Unit: <strong>Rs. <span id="ptNewCost">0.00</span> / <span
+                            id="ptUnit">KG</span></strong>
+                </div>
+
+                <div class="form-group">
+                    <label>Current Selling Price (Rs.):</label>
+                    <input type="number" id="ptSellingPrice" step="0.01">
+                </div>
+
+                <p style="font-size: 0.9em; color: #666;">Do you want to update the selling price for all future
+                    sales?
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" id="ptSkipBtn">Skip / Keep Old Price</button>
+                <button class="btn-primary" id="ptUpdateBtn">Update Price</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breakfast Items Catalog Management Modal -->
+    <div id="breakfastCatalogModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🍞 Manage Breakfast Items Catalog</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box" style="background-color: #e3f2fd; padding: 12px; margin-bottom: 16px;">
+                    <strong>ℹ️ About Breakfast Catalog:</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9em;">Add all your breakfast items here (Bread,
+                        Buns,
+                        Rusk, etc.). These items will appear in your product list for purchasing and selling.
+                    </p>
+                </div>
+
+                <!-- Add New Breakfast Item Form -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <h4>Add New Item</h4>
+                    <form id="addBreakfastItemForm" style="display: grid; gap: 12px;">
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group">
+                                <label>Item Name:</label>
+                                <input type="text" id="newBreakfastItemName" placeholder="e.g., Bread, Rusk, Buns"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Company / Supplier:</label>
+                                <input type="text" id="newBreakfastItemCompany" placeholder="e.g., Local Bakery"
+                                    list="breakfastCompanyList">
+                                <datalist id="breakfastCompanyList">
+                                    <option value="Local Bakery">
+                                    <option value="Wholesale Market">
+                                    <option value="Direct Supplier">
+                                </datalist>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Selling Price (Rs./pc):</label>
+                            <input type="number" id="newBreakfastItemPrice" step="0.01" placeholder="15.00" required>
+                        </div>
+                        <button type="submit" class="btn-primary">+ Add to Catalog</button>
+                    </form>
+                </div>
+
+                <!-- Current Breakfast Items List -->
+                <div class="card">
+                    <h4>Current Breakfast Items</h4>
+                    <div id="breakfastItemsList" style="margin-top: 12px;"></div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-secondary modal-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Individual Product Modal -->
+    <div id="individualProductModal" class="modal">
+        <div class="modal-content product-modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Add Single Product</h3>
+                <button class="modal-close" id="closeIndProdModal">&times;</button>
+            </div>
+            <form id="indProdForm" class="modal-body form">
+                <!-- Product Type Selection -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="font-weight: 700; color: #1e293b; margin-bottom: 10px; display: block;">Product
+                        Type</label>
+                    <div class="radio-group-modern">
+                        <label class="radio-label">
+                            <input type="radio" name="indProdType" value="main" checked>
+                            <span class="radio-custom"></span>
+                            Main Product
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="indProdType" value="associated">
+                            <span class="radio-custom"></span>
+                            Associated Product
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Associated Note -->
+                <div id="associatedProdNote" class="info-note-box" style="display: none;">
+                    <strong>ℹ️ Associated Product Logic:</strong>
+                    <p>Cost of the main product is already recorded. Only track inventory quantity for this item.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="indProdName" placeholder="e.g. Special Cheese Pack" required
+                        class="premium-input">
+                </div>
+
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Sale Unit</label>
+                        <select id="indProdUnit" class="premium-input">
+                            <option value="piece">Packed / Piece</option>
+                            <option value="kg">Weight / KG</option>
+                            <option value="ltr">Volume / Ltrs</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="indProdQty" step="0.01" required placeholder="0.00"
+                            class="premium-input">
+                    </div>
+                </div>
+
+                <!-- Financial Grid -->
+                <div id="financialGrid"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid #f1f5f9; padding-top: 20px; margin-top: 10px;">
+                    <div class="form-group" id="indProdBillGroup">
+                        <label>Total Bill Amount (Rs.)</label>
+                        <input type="number" id="indProdBill" step="0.01" required placeholder="0.00"
+                            class="premium-input highlight-input">
+                    </div>
+                    <div class="form-group" id="indProdPaidGroup">
+                        <label>Amount Paid (Rs.)</label>
+                        <input type="number" id="indProdPaid" step="0.01" placeholder="Optional" class="premium-input">
+                    </div>
+
+                    <div class="form-group" id="indProdCostGroup">
+                        <label>Calculated Cost / Unit</label>
+                        <div class="read-only-box" id="indProdCost">0.00</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Selling Price / Unit</label>
+                        <input type="number" id="indProdPrice" step="0.01" required placeholder="0.00"
+                            class="premium-input success-input">
+                    </div>
+                </div>
+
+                <!-- Image Input -->
+                <div class="form-group" style="margin-top:20px;">
+                    <label>Product Image (Optional)</label>
+                    <div class="file-upload-modern">
+                        <input type="file" id="indProdImage" accept="image/*">
+                        <div class="upload-dummy">
+                            <span>📁 Click to Upload Product Image</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top:30px; border-top:none; padding:0;">
+                    <button type="submit" class="btn-primary btn-block btn-premium">Add to Stock & Catalog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Category Modal (Replaces Prompt) -->
+    <div id="newCategoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeNewCatModal">&times;</span>
+            <div class="modal-header">
+                <h3>Create New Category</h3>
+            </div>
+            <form id="newCategoryForm" class="form">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="newCatName" placeholder="e.g. Snacks, Drinks" required>
+                </div>
+                <div class="form-group">
+                    <label>Icon (Emoji)</label>
+                    <input type="text" id="newCatIcon" placeholder="e.g. 🍪" value="📁">
+                    <small>Use Win+. to open emoji picker, or upload an image below.</small>
+                </div>
+                <div class="form-group">
+                    <label>Category Image (Overrides Emoji)</label>
+                    <input type="file" id="newCatImage" accept="image/*">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Create Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Product Modal (Add/Edit) -->
+    <div id="inventoryProductModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="invProductModalTitle">Add New Product</h3>
+                <button class="modal-close" id="closeInvProdModal">&times;</button>
+            </div>
+            <form id="invProdForm" class="form">
+                <input type="hidden" id="invProdId">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="invProdName" required placeholder="e.g. Fresh Milk">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="invProdCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="core">🥛 Core Products</option>
+                        <!-- Other categories populated by JS -->
+                    </select>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <input type="text" id="invProdUnit" required placeholder="e.g. KG, Piece">
+                    </div>
+                    <div class="form-group">
+                        <label>Icon (Emoji)</label>
+                        <input type="text" id="invProdIcon" value="📦">
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>Default Cost Rate (Rs.)</label>
+                        <input type="number" id="invProdCost" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Default Sale Rate (Rs.)</label>
+                        <input type="number" id="invProdPrice" step="0.01" value="0">
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top: 20px;">
+                    <button type="button" class="btn-secondary modal-close" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="flex: 2;">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- POS-Only Product Creation Modal -->
+    <div id="posOnlyProductModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; border-radius: 15px; border: 2px solid #8b5cf6;">
+            <div class="modal-header" style="background: #f5f3ff; border-radius: 13px 13px 0 0;">
+                <h3 style="color: #6d28d9;">✨ Create POS Item (No Stock)</h3>
+                <button class="modal-close"
+                    onclick="document.getElementById('posOnlyProductModal').style.display='none'"
+                    style="background: #ef4444; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: all 0.2s;">&times;</button>
+            </div>
+            <div style="padding: 20px;">
+                <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 15px;">
+                    This item will only appear in POS. It will have <strong>Rs. 0 cost</strong> and won't affect your
+                    inventory valuation.
+                </p>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 5px;">Item Name</label>
+                    <input type="text" id="posOnlyName" required placeholder="e.g. Lassi, Pepsi" class="form-control"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 5px;">Selling Price (Rs.)</label>
+                    <input type="number" id="posOnlyPrice" required placeholder="0.00" class="form-control"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-weight: 800; color: #10b981;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; font-weight: 700; margin-bottom: 5px;">Item Photo (Optional)</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="file" id="posOnlyImage" accept="image/*" style="display: none;">
+                        <button type="button" class="btn-sm btn-outline"
+                            onclick="document.getElementById('posOnlyImage').click()"
+                            style="padding: 8px 12px; font-weight: 700;">📸 Browse Picture</button>
+                        <img id="posOnlyImagePreview"
+                            style="display: none; width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                </div>
+                <div class="form-actions"
+                    style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button type="button" class="btn-secondary"
+                        onclick="document.getElementById('posOnlyProductModal').style.display='none'"
+                        style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; cursor: pointer; font-weight: 700;">Cancel</button>
+                    <button type="button" class="btn-primary" onclick="POSManager.savePosOnlyProduct()"
+                        style="background: #8b5cf6; border-color: #8b5cf6; color: white; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 700;">Create
+                        Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Add/Edit Modal (Purchase) -->
+    <div id="stockEntryModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="stockEntryModalTitle">Record Stock Purchase</h3>
+                <button class="modal-close" id="closeStockEntryModal">&times;</button>
+            </div>
+            <form id="stockEntryForm" class="form">
+                <input type="hidden" id="stockEntryId">
+                <div class="form-group">
+                    <label>Product</label>
+                    <select id="purchaseProduct" required>
+                        <option value="">Select Product...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Supplier (Optional)</label>
+                    <select id="stockEntrySupplier">
+                        <option value="">Select Supplier...</option>
+                    </select>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="stockEntryQty" step="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Cost Rate (Rs.)</label>
+                        <input type="number" id="stockEntryRate" step="0.01" required placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label>Total Bill (Rs.)</label>
+                        <input type="number" id="stockEntryTotal" step="0.01" required readonly
+                            style="background: #f8fafc;">
+                    </div>
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group">
+                            <label>Payment Type</label>
+                            <select id="stockEntryPaymentType" class="form-control">
+                                <option value="cash">Cash Purchase</option>
+                                <option value="credit">Credit Purchase</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount Paid (Rs.)</label>
+                            <input type="number" id="stockEntryPaid" step="0.01" value="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top: 20px;">
+                    <button type="button" class="btn-secondary modal-close" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="flex: 2;">Save Purchase</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast & Global Elements -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Receipt Modal (Moved to root for reliable printing) -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content receipt-modal">
+            <div class="modal-header">
+                <h3>Receipt</h3>
+                <button class="modal-close" id="closeReceiptCross">&times;</button>
+            </div>
+            <div id="receiptContent" class="receipt-content"></div>
+            <div class="form-actions">
+                <button id="downloadReceiptBtn" class="btn-success">Download PDF</button>
+                <button id="printReceiptBtn" class="btn-primary">Print</button>
+                <button class="btn-secondary modal-close" id="closeReceiptBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/business-logic.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/rollover.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/enhanced-inventory.js"></script>
+    <script src="js/pos.js"></script>
+    <script src="js/invoices.js"></script>
+    <script src="js/credit.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/billing.js"></script>
+    <script src="js/pdf-generator.js"></script>
+    <script src="js/breakfast-catalog.js"></script>
+    <script src="js/suppliers.js"></script>
+    <script src="js/rates.js"></script> <!-- New Rates Module -->
+    <script src="js/monthly.js"></script>
+    <script src="js/cash-book.js"></script>
+    <script src="js/annual-report.js"></script>
+    <script src="js/daily-statement.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

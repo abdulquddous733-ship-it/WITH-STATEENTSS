@@ -1,0 +1,352 @@
+/* Category Management Styles */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: relative;
+    /* Added for absolute children */
+}
+
+.delete-cat-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: #fed7d7;
+    color: #c53030;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.category-card:hover .delete-cat-btn {
+    opacity: 1;
+}
+
+.delete-cat-btn:hover {
+    background: #feb2b2;
+    transform: scale(1.1);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.modal-content.large-modal {
+    width: 95%;
+    max-width: 1200px;
+    height: 90vh;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+    /* For absolute close button */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Category Detail View specific styles */
+/* Category Detail View */
+.category-detail-view {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease;
+}
+
+.cat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.cat-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.cat-count {
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.detail-header h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+/* Excel Table Styles */
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.excel-table th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+    color: #555;
+}
+
+.excel-table td {
+    padding: 0;
+    /* Important for inputs to fill cell */
+    border: 1px solid #dee2e6;
+}
+
+.excel-table input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 12px 10px;
+    font-size: 1rem;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+}
+
+.excel-table input:focus {
+    background: #f0f8ff;
+    /* Light blue focus */
+    box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.excel-table .calculated-field {
+    background: #f9f9f9;
+    color: #666;
+    font-weight: 500;
+}
+
+.excel-table button {
+    margin: 5px;
+    width: calc(100% - 10px);
+}
+
+.input-row {
+    background: #ffffff;
+}
+
+.input-row:hover {
+    background: #fafafa;
+}
+
+/* Placeholder text clear on focus if needed (optional) */
+::placeholder {
+    color: #ccc;
+    opacity: 1;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    font-style: italic;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+}
+
+/* Premium Individual Product Modal Styles */
+.product-modal {
+    border-radius: 16px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.premium-input {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: #1e293b;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.premium-input:focus {
+    border-color: #4a90e2;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+    outline: none;
+}
+
+.highlight-input {
+    border-color: #4a90e2;
+    font-weight: 700;
+}
+
+.success-input {
+    border-color: #10b981;
+    font-weight: 700;
+}
+
+.read-only-box {
+    background: #f1f5f9;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.radio-group-modern {
+    display: flex;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    position: relative;
+    padding: 10px 20px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.radio-label:has(input:checked) {
+    background: #4a90e2;
+    color: white;
+    border-color: #357abd;
+}
+
+.radio-label input {
+    position: absolute;
+    opacity: 0;
+}
+
+.info-note-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #1e40af;
+    font-size: 0.9rem;
+}
+
+.info-note-box strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.btn-premium {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(53, 122, 189, 0.3);
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(53, 122, 189, 0.4);
+}
+
+.file-upload-modern {
+    position: relative;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.file-upload-modern:hover {
+    border-color: #4a90e2;
+    background: #f8fafc;
+}
+
+.file-upload-modern input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-dummy span {
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Quick Item Image Preview */
+#posOnlyImagePreview {
+    transition: transform 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+#posOnlyImagePreview:hover {
+    transform: scale(2);
+    z-index: 1001;
+    cursor: zoom-in;
+}
+
+/* Modal Close Button Hover Effects */
+.modal-close:hover,
+.close-modal:hover {
+    background: #dc2626 !important;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}

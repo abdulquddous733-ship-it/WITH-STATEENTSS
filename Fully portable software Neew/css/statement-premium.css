@@ -1,0 +1,383 @@
+/* Professional Daily Statement - Neutral Dashboard Theme (Phase 6) */
+
+.premium-report-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: #f1f5f9;
+    /* Subtle slate background */
+    min-height: 100%;
+}
+
+/* Neutral Professional KPI Cards */
+.statement-kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.flashy-kpi-card {
+    flex: 1;
+    min-width: 160px;
+    max-width: 200px;
+    padding: 16px;
+    border-radius: 12px;
+    background: white;
+    color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.flashy-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Neutral Card Colors - Strictly Accents */
+.kpi-blue {
+    border-top: 4px solid #3b82f6;
+}
+
+.kpi-purple {
+    border-top: 4px solid #8b5cf6;
+}
+
+.kpi-orange {
+    border-top: 4px solid #f59e0b;
+}
+
+.kpi-green {
+    border-top: 4px solid #10b981;
+}
+
+.kpi-teal {
+    border-top: 4px solid #14b8a6;
+}
+
+.kpi-red {
+    border-top: 4px solid #ef4444;
+}
+
+.flashy-kpi-card .card-icon {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.flashy-kpi-card label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.flashy-kpi-card .value {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.flashy-kpi-card .sub-value {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+/* Pending Badge in Cards - Professional Style */
+.pending-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+/* The "Paper" Container */
+.report-paper-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.report-branding {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    background: #ffffff;
+}
+
+.report-branding h1 {
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 2px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+}
+
+/* Table Design */
+.premium-statement-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.premium-statement-table thead th {
+    background: #f8fafc;
+    padding: 12px 16px;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Center-aligned amounts */
+.premium-statement-table .col-desc {
+    text-align: left;
+    width: 40%;
+}
+
+.premium-statement-table .col-total {
+    text-align: center;
+    width: 30%;
+}
+
+.premium-statement-table .col-cash {
+    text-align: center;
+    width: 30%;
+}
+
+.premium-statement-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+    color: #334155;
+    vertical-align: middle;
+}
+
+/* Section Headers - Clear but not overwhelming */
+.row-section-header td {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Toggle Buttons */
+.toggle-btn {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    margin-right: 8px;
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+/* Bold Totals */
+.row-bold td {
+    font-weight: 900;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.row-total-border td {
+    border-top: 2px solid #0f172a !important;
+}
+
+/* Highlight Net Row - Professional Green instead of Blue */
+.row-net-highlight td {
+    background: #f0fdf4 !important;
+    font-weight: 900;
+    color: #15803d !important;
+    border-top: 2px solid #22c55e !important;
+}
+
+/* Robust Print Styles for Single-Page Capturing */
+@media print {
+
+    /* 1. Global Reset - Ultra Compact */
+    * {
+        visibility: hidden !important;
+        background: none !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body,
+    html {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        /* Force single page */
+    }
+
+    /* 2. Show only the report container path - Centered & Scaled */
+    #mainApp,
+    .main-wrapper,
+    .content-area,
+    .tab-content,
+    #financialStatementTab,
+    .premium-report-layout,
+    #dailyStatementScrollArea,
+    .centered-report-container,
+    #statementKpiGrid,
+    .report-paper-card,
+    .report-branding,
+    .statement-table-wrapper,
+    .premium-statement-table,
+    #mainStatementBody,
+    #mainStatementBody *,
+    .premium-statement-table *,
+    .flashy-kpi-card,
+    .flashy-kpi-card *,
+    .report-branding * {
+        visibility: visible !important;
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Scale down the entire report slightly to ensure fit */
+    .centered-report-container {
+        transform: scale(0.92);
+        transform-origin: top center;
+    }
+
+    /* 4. Compressed KPI Grid */
+    #statementKpiGrid {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        margin-bottom: 5px !important;
+        justify-content: center !important;
+    }
+
+    .flashy-kpi-card {
+        flex: 1 1 23% !important;
+        max-width: 24% !important;
+        padding: 4px !important;
+        border: 1px solid #ddd !important;
+        background: #f8fafc !important;
+        min-height: 0 !important;
+    }
+
+    .flashy-kpi-card .card-icon {
+        font-size: 0.9rem !important;
+        margin: 0 !important;
+    }
+
+    .flashy-kpi-card label {
+        font-size: 0.55rem !important;
+        line-height: 1 !important;
+    }
+
+    .flashy-kpi-card .value {
+        font-size: 0.8rem !important;
+        font-weight: 800 !important;
+    }
+
+    .flashy-kpi-card .sub-value,
+    .pending-badge {
+        display: none !important;
+    }
+
+    /* 5. Hide all UI junk */
+    .report-toolbar-modern,
+    .sidebar,
+    .header,
+    .tab-navigation,
+    .action-buttons,
+    .basis-segmented-control,
+    .btn-premium,
+    .btn-premium-outline,
+    button,
+    .expense-breakdown-card,
+    .toggle-btn {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 6. Main Branding - Move to top and shrink */
+    .report-branding {
+        margin-bottom: 5px !important;
+        text-align: center !important;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px !important;
+    }
+
+    .report-branding h1 {
+        font-size: 1.2rem !important;
+        margin: 0 !important;
+        color: #000 !important;
+    }
+
+    .report-branding p,
+    .period-display {
+        font-size: 0.7rem !important;
+        margin: 0 !important;
+        color: #666 !important;
+    }
+
+    /* 7. Ultra-Compact Table */
+    .premium-statement-table {
+        display: table !important;
+        border: 1px solid #000 !important;
+        font-size: 0.75rem !important;
+        width: 100% !important;
+    }
+
+    .premium-statement-table tr {
+        display: table-row !important;
+    }
+
+    .premium-statement-table td,
+    .premium-statement-table th {
+        display: table-cell !important;
+        padding: 3px 6px !important;
+        border: 1px solid #eee !important;
+        visibility: visible !important;
+    }
+
+    .row-section-header td {
+        background: #f1f5f9 !important;
+        font-weight: 800 !important;
+    }
+
+    .row-net-highlight td {
+        background: #f0fdf4 !important;
+        color: #15803d !important;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 0.4cm;
+    }
+}

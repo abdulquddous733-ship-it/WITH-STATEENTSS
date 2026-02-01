@@ -1,0 +1,144 @@
+/* ===== Credit Ledger Tab Styles ===== */
+
+.credit-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-lg);
+}
+
+.customers-list-section,
+.customer-ledger-section {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.customers-list-section {
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.customers-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.customer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.customer-card:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.customer-card.selected {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.customer-info {
+    flex: 1;
+}
+
+.customer-name {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    margin-bottom: 4px;
+}
+
+.customer-card.selected .customer-name {
+    color: var(--white);
+}
+
+.customer-phone {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.customer-card.selected .customer-phone {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.customer-balance {
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: var(--gray);
+}
+
+.customer-balance.positive {
+    color: var(--danger);
+}
+
+.customer-card.selected .customer-balance {
+    color: var(--white);
+}
+
+.customer-ledger {
+    min-height: 400px;
+}
+
+.ledger-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.ledger-header h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.ledger-info {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.ledger-info>div {
+    margin-bottom: 4px;
+}
+
+.balance-display {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    color: var(--primary);
+    font-size: var(--font-size-lg);
+}
+
+.balance-display strong {
+    color: var(--primary);
+}
+
+.ledger-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.ledger-transactions {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.ledger-transactions table {
+    font-size: 13px;
+}
+
+@media (max-width: 992px) {
+    .credit-layout {
+        grid-template-columns: 1fr;
+    }
+}

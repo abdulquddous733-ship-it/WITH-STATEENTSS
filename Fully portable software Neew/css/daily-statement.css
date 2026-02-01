@@ -1,0 +1,568 @@
+/* Premium Centered Daily Statement Styles */
+:root {
+    --report-bg: #f3f4f6;
+    --paper-white: #ffffff;
+    --premium-slate: #1e293b;
+    --premium-blue: #2563eb;
+    --premium-green: #10b981;
+    --premium-red: #ef4444;
+    --premium-indigo: #6366f1;
+    --border-light: #e2e8f0;
+    --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+#financialStatementTab {
+    height: calc(100vh - 70px);
+    overflow: hidden;
+    background: var(--report-bg);
+}
+
+.premium-report-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 1. Toolbar */
+.report-toolbar-modern {
+    background: white;
+    padding: 12px 30px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+.module-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--premium-slate);
+    margin: 0;
+}
+
+.date-range-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.input-group-modern label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #64748b;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.input-group-modern input {
+    padding: 6px 12px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--premium-slate);
+}
+
+.btn-range-sync {
+    margin-top: 15px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 8px;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-range-sync:hover {
+    background: #e2e8f0;
+}
+
+/* 2. Segmented Control */
+.basis-segmented-control {
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    display: flex;
+    gap: 2px;
+}
+
+.basis-btn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.basis-btn.active {
+    background: white;
+    color: var(--premium-blue);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-premium,
+.btn-premium-secondary,
+.btn-premium-outline {
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.btn-premium {
+    background: var(--premium-blue);
+    color: white;
+}
+
+.btn-premium:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.btn-premium-secondary {
+    background: #f1f5f9;
+    color: var(--premium-slate);
+}
+
+.btn-premium-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-premium-outline {
+    background: white;
+    border: 1.5px solid var(--border-light);
+    color: var(--premium-slate);
+}
+
+.btn-premium-outline:hover {
+    border-color: var(--premium-blue);
+    color: var(--premium-blue);
+}
+
+/* 4. Report Viewport */
+.report-viewport {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 20px;
+    scroll-behavior: smooth;
+}
+
+.centered-report-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 5. Summary Quick Bar */
+.summary-quick-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.quick-card {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.quick-card label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.quick-card .value {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--premium-slate);
+}
+
+/* 6. Paper Report Card */
+.report-paper-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-premium);
+    padding: 50px;
+    margin-bottom: 40px;
+    position: relative;
+    border: 1px solid #f1f5f9;
+}
+
+.report-branding {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #f8fafc;
+    padding-bottom: 30px;
+}
+
+.shop-name {
+    font-size: 2rem;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.report-subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 5px 0 15px 0;
+}
+
+.period-display {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+/* 7. Statement Table */
+.statement-table-wrapper {
+    margin: 0 -10px;
+    overflow-x: auto;
+}
+
+.premium-statement-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.premium-statement-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.premium-statement-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+
+.row-section-header td {
+    background: #f8fafc;
+    color: var(--premium-slate);
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 18px 20px;
+    border-top: 1px solid var(--border-light);
+}
+
+.row-label {
+    font-weight: 700;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.row-narration {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.row-value {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--premium-slate);
+}
+
+.row-value.positive {
+    color: var(--premium-green);
+}
+
+.row-value.negative {
+    color: var(--premium-red);
+}
+
+.row-bold {
+    background: #f9fafb;
+}
+
+.row-bold td {
+    font-weight: 900;
+}
+
+/* 8. Final Box */
+.statement-final-box {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-top: 30px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.final-result-card {
+    padding: 20px;
+    border-radius: 16px;
+    text-align: right;
+}
+
+.final-result-card.profit {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.final-result-card.cash {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.final-result-card label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.8;
+}
+
+.final-result-card .value {
+    font-size: 2rem;
+    font-weight: 950;
+}
+
+/* 9. Expense Detail Card */
+.expense-breakdown-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    border: 1.5px solid var(--border-light);
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.card-header-flex h3 {
+    margin: 0;
+    font-weight: 900;
+    color: var(--premium-slate);
+}
+
+.total-badge {
+    background: #fef2f2;
+    color: var(--premium-red);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 0.9rem;
+}
+
+.expense-list-modern table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.expense-list-modern th {
+    text-align: left;
+    font-size: 0.7rem;
+    color: #64748b;
+    padding: 10px;
+    text-transform: uppercase;
+}
+
+.expense-list-modern td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+.cat-pill {
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    color: #475569;
+}
+
+/* 10. Modern Modal Styles */
+.modal-header-premium {
+    background: #f8fafc;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header-premium h3 {
+    margin: 0;
+    font-weight: 900;
+    color: var(--premium-slate);
+}
+
+.modal-close-icon {
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-close-icon:hover {
+    background: #e2e8f0;
+    color: var(--premium-red);
+}
+
+.form-group-modern {
+    margin-bottom: 20px;
+}
+
+.form-group-modern label {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: #64748b;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.form-control-premium {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.form-control-premium:focus {
+    border-color: var(--premium-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+.select-with-add {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add-cat {
+    width: 45px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.btn-add-cat:hover {
+    background: var(--premium-blue);
+    color: white;
+}
+
+.btn-save-expense {
+    width: 100%;
+    padding: 18px;
+    background: var(--premium-slate);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 950;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-save-expense:hover {
+    background: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* 11. Printing Support */
+@media print {
+
+    .report-toolbar-modern,
+    .action-buttons,
+    .basis-segmented-control {
+        display: none !important;
+    }
+
+    #financialStatementTab {
+        height: auto !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    .report-viewport {
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .report-paper-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    body {
+        background: white !important;
+    }
+}
+
+/* Utilities */
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-center {
+    text-align: center;
+}
